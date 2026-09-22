@@ -8,11 +8,12 @@ CareerAgentOS discovers relevant jobs, analyzes job descriptions, matches them a
 
 ---
 
-## Current Status (Phase 6 Completed)
+## Current Status (Phase 7 Completed)
 
 - **Phase 1-4**: FastAPI foundation, PostgreSQL database setup via Docker Compose, Redis cache/queue setup, Argon2 password hashing, JWT authentication, user registration, and Alembic migrations.
 - **Phase 5 (Candidate Knowledge Base)**: Verified source-of-truth knowledge base for candidate profiles, skills, projects, and evidence layer.
-- **Phase 6 (JD Analyzer)**: Structured, schema-validated Job Description information extraction via OpenAI structured outputs, AI provider abstraction (`AIProvider`), deterministic normalization, database persistence, and `/api/v1/jd` CRUD endpoints.
+- **Phase 6 (JD Analyzer)**: Structured, schema-validated Job Description information extraction via OpenAI structured outputs, AI provider abstraction (`AIProvider`), deterministic normalization, and `/api/v1/jd` endpoints.
+- **Phase 7 (Semantic Job Match Engine)**: Transparent, evidence-grounded candidate-job compatibility engine featuring 6-component scoring weighting, skill alias matching, evidence mapping, database persistence (`JobMatch`), and `/api/v1/matches` endpoints.
 
 ---
 
@@ -24,7 +25,8 @@ User
  │    ├── Skills
  │    ├── Projects
  │    └── Evidence (Verified Grounding Layer)
- └── JobDescription (Structured JD Analyses)
+ ├── JobDescription (Structured JD Analyses)
+ └── JobMatch (Explainable Job Fit Scores & Evidence Mapping)
 ```
 
 - **Backend**: FastAPI (Python 3.13)
@@ -33,6 +35,7 @@ User
 - **Cache / Queue**: Redis 7 (via Docker Compose)
 - **Auth**: Argon2 password hashing + JWT access tokens
 - **AI Service**: OpenAI Python SDK (`client.beta.chat.completions.parse`) with injectable `MockAIProvider` for 100% offline testing
+- **Match Engine**: 6-factor deterministic scoring, alias mapping, evidence linkage, and user-isolated `/api/v1/matches` routes
 - **Testing**: Pytest with HTTPX TestClient & SQLite/PostgreSQL fixtures
 
 ---
@@ -113,3 +116,8 @@ pytest -v
 | `GET` | `/api/v1/jd` | List user's analyzed job descriptions |
 | `GET` | `/api/v1/jd/{analysis_id}` | Get single analyzed job description |
 | `DELETE` | `/api/v1/jd/{analysis_id}` | Delete analyzed job description |
+| `POST` | `/api/v1/matches/{job_description_id}` | Generate job match for job description |
+| `POST` | `/api/v1/matches/{job_description_id}/refresh` | Refresh/recalculate job match |
+| `GET` | `/api/v1/matches` | List user's job matches |
+| `GET` | `/api/v1/matches/{match_id}` | Get single job match |
+| `DELETE` | `/api/v1/matches/{match_id}` | Delete job match |

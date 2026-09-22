@@ -9,6 +9,7 @@ from sqlalchemy.orm import Mapped, mapped_column, relationship
 if TYPE_CHECKING:
     from app.models.candidate import CandidateProfile
     from app.models.job_description import JobDescription
+    from app.models.job_match import JobMatch
 
 from app.db.base import Base
 
@@ -62,4 +63,11 @@ class User(Base):
         "JobDescription",
         back_populates="user",
         cascade="all, delete-orphan",
-    )
+    )
+
+    job_matches: Mapped[list["JobMatch"]] = relationship(
+        "JobMatch",
+        back_populates="user",
+        cascade="all, delete-orphan",
+    )
+

@@ -4,6 +4,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from app.api.auth import router as auth_router
 from app.api.candidate_profile import router as candidate_profile_router
 from app.api.jd import router as jd_router
+from app.api.matches import router as matches_router
 from app.api.users import router as users_router
 
 app = FastAPI(
@@ -28,6 +29,8 @@ app.include_router(auth_router)
 app.include_router(users_router)
 app.include_router(candidate_profile_router)
 app.include_router(jd_router)
+app.include_router(matches_router)
+
 
 
 
