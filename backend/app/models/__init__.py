@@ -4,6 +4,7 @@ from app.models.candidate import (
     CandidateProject,
     CandidateSkill,
 )
+from app.models.job_description import JobDescription
 from app.models.user import User
 
 __all__ = [
@@ -12,4 +13,5 @@ __all__ = [
     "CandidateSkill",
     "CandidateProject",
     "CandidateEvidence",
+    "JobDescription",
 ]

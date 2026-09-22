@@ -12,6 +12,10 @@ class Settings(BaseSettings):
     jwt_algorithm: str = "HS256"
     access_token_expire_minutes: int = 30
 
+    openai_api_key: str | None = None
+    openai_model: str = "gpt-4o-mini"
+    jd_analyzer_version: str = "1.0.0"
+
     model_config = SettingsConfigDict(
         env_file=".env",
         env_file_encoding="utf-8",

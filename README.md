@@ -8,10 +8,11 @@ CareerAgentOS discovers relevant jobs, analyzes job descriptions, matches them a
 
 ---
 
-## Current Status (Phase 5 Completed)
+## Current Status (Phase 6 Completed)
 
 - **Phase 1-4**: FastAPI foundation, PostgreSQL database setup via Docker Compose, Redis cache/queue setup, Argon2 password hashing, JWT authentication, user registration, and Alembic migrations.
-- **Phase 5 (Candidate Knowledge Base)**: Verified source-of-truth knowledge base for candidate profiles, skills, projects, and evidence layer. Fully tested and evidence-grounded.
+- **Phase 5 (Candidate Knowledge Base)**: Verified source-of-truth knowledge base for candidate profiles, skills, projects, and evidence layer.
+- **Phase 6 (JD Analyzer)**: Structured, schema-validated Job Description information extraction via OpenAI structured outputs, AI provider abstraction (`AIProvider`), deterministic normalization, database persistence, and `/api/v1/jd` CRUD endpoints.
 
 ---
 
@@ -19,11 +20,11 @@ CareerAgentOS discovers relevant jobs, analyzes job descriptions, matches them a
 
 ```text
 User
- └── CandidateProfile
-      ├── Skills
-      ├── Projects
-      ├── Evidence (Verified Grounding Layer)
-      └── (Future: Experience, Education, Certifications)
+ ├── CandidateProfile
+ │    ├── Skills
+ │    ├── Projects
+ │    └── Evidence (Verified Grounding Layer)
+ └── JobDescription (Structured JD Analyses)
 ```
 
 - **Backend**: FastAPI (Python 3.13)
@@ -31,6 +32,7 @@ User
 - **ORM & Migrations**: SQLAlchemy 2.x & Alembic
 - **Cache / Queue**: Redis 7 (via Docker Compose)
 - **Auth**: Argon2 password hashing + JWT access tokens
+- **AI Service**: OpenAI Python SDK (`client.beta.chat.completions.parse`) with injectable `MockAIProvider` for 100% offline testing
 - **Testing**: Pytest with HTTPX TestClient & SQLite/PostgreSQL fixtures
 
 ---
@@ -107,3 +109,7 @@ pytest -v
 | `PUT` | `/api/v1/candidate-profile/evidence/{id}` | Update evidence record |
 | `DELETE` | `/api/v1/candidate-profile/evidence/{id}` | Delete evidence record |
 | `GET` | `/api/v1/candidate-profile/full` | Get full candidate knowledge base |
+| `POST` | `/api/v1/jd/analyze` | Analyze raw job description & persist structured analysis |
+| `GET` | `/api/v1/jd` | List user's analyzed job descriptions |
+| `GET` | `/api/v1/jd/{analysis_id}` | Get single analyzed job description |
+| `DELETE` | `/api/v1/jd/{analysis_id}` | Delete analyzed job description |
