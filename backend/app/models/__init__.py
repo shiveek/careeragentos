@@ -6,6 +6,12 @@ from app.models.candidate import (
 )
 from app.models.job_description import JobDescription
 from app.models.job_match import JobMatch
+from app.models.resume import (
+    ResumeClaim,
+    ResumeDocument,
+    ResumeSection,
+    ResumeTailoringVersion,
+)
 from app.models.user import User
 
 __all__ = [
@@ -16,4 +22,8 @@ __all__ = [
     "CandidateEvidence",
     "JobDescription",
     "JobMatch",
+    "ResumeDocument",
+    "ResumeSection",
+    "ResumeClaim",
+    "ResumeTailoringVersion",
 ]

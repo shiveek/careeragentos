@@ -10,6 +10,7 @@ if TYPE_CHECKING:
     from app.models.candidate import CandidateProfile
     from app.models.job_description import JobDescription
     from app.models.job_match import JobMatch
+    from app.models.resume import ResumeDocument, ResumeTailoringVersion
 
 from app.db.base import Base
 
@@ -70,4 +71,17 @@ class User(Base):
         back_populates="user",
         cascade="all, delete-orphan",
     )
+
+    resumes: Mapped[list["ResumeDocument"]] = relationship(
+        "ResumeDocument",
+        back_populates="user",
+        cascade="all, delete-orphan",
+    )
+
+    resume_tailorings: Mapped[list["ResumeTailoringVersion"]] = relationship(
+        "ResumeTailoringVersion",
+        back_populates="user",
+        cascade="all, delete-orphan",
+    )
+
 

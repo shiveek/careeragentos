@@ -94,8 +94,9 @@ def create_job_match(
     )
     existing_match = db.scalar(stmt_match)
 
-    matched_req_dicts = [m.model_dump() for m in match_result.matched_required_skills]
-    matched_pref_dicts = [m.model_dump() for m in match_result.matched_preferred_skills]
+    matched_req_dicts = [m.model_dump(mode="json") for m in match_result.matched_required_skills]
+    matched_pref_dicts = [m.model_dump(mode="json") for m in match_result.matched_preferred_skills]
+
 
     if existing_match:
         existing_match.candidate_profile_id = profile.id
@@ -198,8 +199,9 @@ def refresh_job_match(
     )
     existing_match = db.scalar(stmt_match)
 
-    matched_req_dicts = [m.model_dump() for m in match_result.matched_required_skills]
-    matched_pref_dicts = [m.model_dump() for m in match_result.matched_preferred_skills]
+    matched_req_dicts = [m.model_dump(mode="json") for m in match_result.matched_required_skills]
+    matched_pref_dicts = [m.model_dump(mode="json") for m in match_result.matched_preferred_skills]
+
 
     if existing_match:
         existing_match.candidate_profile_id = profile.id
