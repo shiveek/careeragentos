@@ -1,0 +1,56 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[utf8]{utf8}
+\usepackage[margin=0.75in]{geometry}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage{titlesec}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=black,
+    filecolor=black,
+    urlcolor=blue,
+}
+
+\urlstyle{same}
+\pagestyle{empty}
+
+% ATS-Friendly Section Formatting
+\titleformat{\section}
+  {\large\bfseries\uppercase}{}{0em}{}[\titlerule]
+\titlespacing*{\section}{0pt}{12pt}{6pt}
+
+\setlist[itemize]{leftmargin=1.5em, itemsep=2pt, parsep=0pt, topsep=2pt}
+
+\begin{document}
+
+% HEADER
+\begin{center}
+    {\Huge \bfseries VAR_NAME}\\[4pt]
+    \small VAR_CONTACT_LINE
+\end{center}
+
+\vspace{-6pt}
+
+% SUMMARY
+VAR_SECTION_SUMMARY
+
+% SKILLS
+VAR_SECTION_SKILLS
+
+% EXPERIENCE
+VAR_SECTION_EXPERIENCE
+
+% PROJECTS
+VAR_SECTION_PROJECTS
+
+% EDUCATION
+VAR_SECTION_EDUCATION
+
+% CERTIFICATIONS
+VAR_SECTION_CERTIFICATIONS
+
+% ACHIEVEMENTS
+VAR_SECTION_ACHIEVEMENTS
+
+\end{document}

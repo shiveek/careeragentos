@@ -11,6 +11,7 @@ if TYPE_CHECKING:
     from app.models.job_description import JobDescription
     from app.models.job_match import JobMatch
     from app.models.resume import ResumeDocument, ResumeTailoringVersion
+    from app.models.resume_artifact import ResumeArtifact
 
 from app.db.base import Base
 
@@ -83,5 +84,12 @@ class User(Base):
         back_populates="user",
         cascade="all, delete-orphan",
     )
+
+    resume_artifacts: Mapped[list["ResumeArtifact"]] = relationship(
+        "ResumeArtifact",
+        back_populates="user",
+        cascade="all, delete-orphan",
+    )
+
 
 

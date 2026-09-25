@@ -12,6 +12,7 @@ from app.models.resume import (
     ResumeSection,
     ResumeTailoringVersion,
 )
+from app.models.resume_artifact import ResumeArtifact
 from app.models.user import User
 
 __all__ = [
@@ -26,4 +27,5 @@ __all__ = [
     "ResumeSection",
     "ResumeClaim",
     "ResumeTailoringVersion",
+    "ResumeArtifact",
 ]
