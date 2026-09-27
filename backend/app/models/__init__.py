@@ -19,6 +19,7 @@ from app.models.resume import (
     ResumeTailoringVersion,
 )
 from app.models.resume_artifact import ResumeArtifact
+from app.models.runner import Runner
 from app.models.user import User
 
 __all__ = [
@@ -38,4 +39,5 @@ __all__ = [
     "ApplicationEvent",
     "ApplicationAnswer",
     "ApplicationTask",
+    "Runner",
 ]

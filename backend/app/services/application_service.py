@@ -428,6 +428,31 @@ class ApplicationService:
         db.commit()
         return True
 
+    @staticmethod
+    def record_event(
+        db: Session,
+        application_id: UUID,
+        user_id: UUID,
+        event_type: str,
+        message: Optional[str] = None,
+        previous_status: Optional[str] = None,
+        new_status: Optional[str] = None,
+        event_metadata: Optional[dict[str, Any]] = None,
+    ) -> ApplicationEvent:
+        event = ApplicationEvent(
+            application_id=application_id,
+            user_id=user_id,
+            event_type=event_type,
+            previous_status=previous_status,
+            new_status=new_status,
+            message=message,
+            event_metadata=event_metadata,
+        )
+        db.add(event)
+        db.commit()
+        db.refresh(event)
+        return event
+
     # --- Events ---
 
     @staticmethod

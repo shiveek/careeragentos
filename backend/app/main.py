@@ -10,6 +10,8 @@ from app.api.matches import router as matches_router
 from app.api.resume_artifacts import router as resume_artifacts_router
 from app.api.resume_tailoring import router as resume_tailoring_router
 from app.api.resumes import router as resumes_router
+from app.api.runner_tasks import router as runner_tasks_router
+from app.api.runners import router as runners_router
 from app.api.users import router as users_router
 
 app = FastAPI(
@@ -40,6 +42,8 @@ app.include_router(resume_tailoring_router)
 app.include_router(resume_artifacts_router)
 app.include_router(applications_router)
 app.include_router(application_tasks_router)
+app.include_router(runners_router)
+app.include_router(runner_tasks_router)
 
 
 
