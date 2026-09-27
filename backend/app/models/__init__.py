@@ -1,3 +1,9 @@
+from app.models.application import (
+    Application,
+    ApplicationAnswer,
+    ApplicationEvent,
+    ApplicationTask,
+)
 from app.models.candidate import (
     CandidateEvidence,
     CandidateProfile,
@@ -28,4 +34,8 @@ __all__ = [
     "ResumeClaim",
     "ResumeTailoringVersion",
     "ResumeArtifact",
+    "Application",
+    "ApplicationEvent",
+    "ApplicationAnswer",
+    "ApplicationTask",
 ]

@@ -405,7 +405,7 @@ class PDFRenderer:
                 raise PDFCompilationError(f"Subprocess execution failed: {str(e)}")
 
             compiled_pdf_path = os.path.join(temp_dir, "document.pdf")
-            if result.returncode != 0 or not os.path.exists(compiled_pdf_path):
+            if not os.path.exists(compiled_pdf_path) or os.path.getsize(compiled_pdf_path) == 0:
                 log_excerpt = result.stdout.decode("utf-8", errors="ignore")[-500:]
                 raise PDFCompilationError(f"LaTeX compilation failed with exit code {result.returncode}: {log_excerpt}")
 

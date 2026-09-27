@@ -7,6 +7,7 @@ from typing import Optional, TYPE_CHECKING
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 if TYPE_CHECKING:
+    from app.models.application import Application
     from app.models.candidate import CandidateProfile
     from app.models.job_description import JobDescription
     from app.models.job_match import JobMatch
@@ -87,6 +88,12 @@ class User(Base):
 
     resume_artifacts: Mapped[list["ResumeArtifact"]] = relationship(
         "ResumeArtifact",
+        back_populates="user",
+        cascade="all, delete-orphan",
+    )
+
+    applications: Mapped[list["Application"]] = relationship(
+        "Application",
         back_populates="user",
         cascade="all, delete-orphan",
     )

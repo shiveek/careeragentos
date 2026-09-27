@@ -1,6 +1,8 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
+from app.api.application_tasks import router as application_tasks_router
+from app.api.applications import router as applications_router
 from app.api.auth import router as auth_router
 from app.api.candidate_profile import router as candidate_profile_router
 from app.api.jd import router as jd_router
@@ -36,6 +38,8 @@ app.include_router(matches_router)
 app.include_router(resumes_router)
 app.include_router(resume_tailoring_router)
 app.include_router(resume_artifacts_router)
+app.include_router(applications_router)
+app.include_router(application_tasks_router)
 
 
 
