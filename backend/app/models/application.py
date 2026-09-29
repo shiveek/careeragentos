@@ -371,6 +371,23 @@ class ApplicationTask(Base):
         nullable=False,
     )
 
+    assigned_runner_id: Mapped[UUID | None] = mapped_column(
+        PGUUID(as_uuid=True),
+        ForeignKey("runners.id", ondelete="SET NULL"),
+        nullable=True,
+        index=True,
+    )
+
+    lease_acquired_at: Mapped[datetime | None] = mapped_column(
+        DateTime(timezone=True),
+        nullable=True,
+    )
+
+    lease_expires_at: Mapped[datetime | None] = mapped_column(
+        DateTime(timezone=True),
+        nullable=True,
+    )
+
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True),
         server_default=func.now(),

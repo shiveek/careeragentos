@@ -103,7 +103,7 @@ def test_1_runner_registration(client: TestClient, auth_headers: dict[str, str])
     data = response.json()
     assert data["name"] == "Shiva PC Runner"
     assert data["runner_token"].startswith("ca_runner_")
-    assert data["status"] == "OFFLINE"
+    assert data["status"] == "ONLINE"
 
 
 def test_2_runner_listing(client: TestClient, auth_headers: dict[str, str]):

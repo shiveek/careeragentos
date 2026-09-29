@@ -39,6 +39,17 @@ class Runner(Base):
         nullable=False,
     )
 
+    architecture: Mapped[str] = mapped_column(
+        String(50),
+        default="x86_64",
+        nullable=False,
+    )
+
+    hostname: Mapped[str | None] = mapped_column(
+        String(255),
+        nullable=True,
+    )
+
     version: Mapped[str] = mapped_column(
         String(50),
         default="0.1.0",
@@ -57,6 +68,17 @@ class Runner(Base):
         nullable=False,
         unique=True,
         index=True,
+    )
+
+    enrollment_code_hash: Mapped[str | None] = mapped_column(
+        String(255),
+        nullable=True,
+        index=True,
+    )
+
+    enrollment_expires_at: Mapped[datetime | None] = mapped_column(
+        DateTime(timezone=True),
+        nullable=True,
     )
 
     last_seen_at: Mapped[datetime | None] = mapped_column(
