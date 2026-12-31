@@ -269,3 +269,25 @@ def test_job_recommendations_populate_real_skills(
     assert items[0]["matched_skills"] == ["Python"]
     assert items[0]["missing_skills"] == ["Docker"]
     assert items[0]["evidence_supported_skills"] == ["Python"]
+
+
+def test_database_url_normalization_for_render():
+    from app.core.config import Settings
+
+    assert (
+        Settings.normalize_database_url("postgres://user:pass@host:5432/db")
+        == "postgresql+psycopg://user:pass@host:5432/db"
+    )
+    assert (
+        Settings.normalize_database_url("postgresql://user:pass@host:5432/db")
+        == "postgresql+psycopg://user:pass@host:5432/db"
+    )
+    assert (
+        Settings.normalize_database_url("postgresql+psycopg://user:pass@host:5432/db")
+        == "postgresql+psycopg://user:pass@host:5432/db"
+    )
+    assert (
+        Settings.normalize_database_url("sqlite:///:memory:")
+        == "sqlite:///:memory:"
+    )
+

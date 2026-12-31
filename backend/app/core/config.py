@@ -1,3 +1,4 @@
+from pydantic import field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -62,6 +63,17 @@ class Settings(BaseSettings):
     @property
     def s3_region_name(self) -> str:
         return self.s3_region or self.object_storage_region or "us-east-1"
+
+    @field_validator("database_url", mode="before")
+    @classmethod
+    def normalize_database_url(cls, value: str) -> str:
+        """Ensure managed Postgres URLs (postgres:// or postgresql://) use the psycopg v3 driver."""
+        if isinstance(value, str):
+            if value.startswith("postgres://"):
+                return "postgresql+psycopg://" + value[len("postgres://"):]
+            if value.startswith("postgresql://"):
+                return "postgresql+psycopg://" + value[len("postgresql://"):]
+        return value
 
     model_config = SettingsConfigDict(
         env_file=".env",

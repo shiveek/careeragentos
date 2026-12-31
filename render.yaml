@@ -1,0 +1,60 @@
+# Render Blueprint for CareerAgentOS Backend + PostgreSQL 17 + Redis
+# Deploy via: Render Dashboard -> New -> Blueprint -> Connect GitHub repo
+
+services:
+  - type: web
+    name: careeragentos-api
+    runtime: docker
+    plan: free
+    region: oregon
+    dockerContext: .
+    dockerfilePath: backend/Dockerfile
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: DATABASE_URL
+        fromDatabase:
+          name: careeragentos-db
+          property: connectionString
+      - key: REDIS_URL
+        fromService:
+          type: redis
+          name: careeragentos-redis
+          property: connectionString
+      - key: JWT_SECRET_KEY
+        generateValue: true
+      - key: JWT_ALGORITHM
+        value: HS256
+      - key: ACCESS_TOKEN_EXPIRE_MINUTES
+        value: "30"
+      - key: ARTIFACT_STORAGE_BACKEND
+        value: local
+      - key: FRONTEND_URL
+        sync: false
+      - key: CORS_ORIGINS
+        sync: false
+      - key: API_BASE_URL
+        sync: false
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: OPENAI_MODEL
+        value: gpt-4o-mini
+      - key: JD_ANALYZER_VERSION
+        value: "1.0.0"
+
+  - type: redis
+    name: careeragentos-redis
+    plan: free
+    region: oregon
+    ipAllowList: []
+    maxmemoryPolicy: allkeys-lru
+
+databases:
+  - name: careeragentos-db
+    plan: free
+    region: oregon
+    databaseName: careeragentos
+    user: careeragent
+    postgresMajorVersion: "17"

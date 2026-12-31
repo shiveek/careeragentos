@@ -1,22 +1,26 @@
 FROM python:3.13-slim
 
-WORKDIR /app
+WORKDIR /srv/careeragentos/backend
 
 ENV PYTHONUNBUFFERED=1 \
     PYTHONDONTWRITEBYTECODE=1 \
-    PYTHONPATH=/app
+    PYTHONPATH=/srv/careeragentos/backend
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
     build-essential \
     libpq-dev \
     curl \
+    texlive-latex-base \
+    texlive-latex-recommended \
+    texlive-fonts-recommended \
     && rm -rf /var/lib/apt/lists/*
 
-COPY requirements.txt .
+COPY backend/requirements.txt ./requirements.txt
 
 RUN pip install --no-cache-dir -r requirements.txt
 
-COPY . .
+COPY backend/ ./
+COPY resume-engine/ /srv/careeragentos/resume-engine/
 
 EXPOSE 8000
 
