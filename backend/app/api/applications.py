@@ -129,6 +129,26 @@ def prepare_application(
         )
 
 
+@router.post("/{application_id}/approve", response_model=ApplicationResponse)
+def approve_application(
+    application_id: UUID,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+):
+    from app.services.application_orchestrator import ApplicationOrchestrator
+    try:
+        return ApplicationOrchestrator.approve_application(
+            db=db,
+            user_id=current_user.id,
+            application_id=application_id,
+        )
+    except ValueError as e:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail=str(e),
+        )
+
+
 @router.post("/{application_id}/transition", response_model=ApplicationResponse)
 def transition_application(
     application_id: UUID,

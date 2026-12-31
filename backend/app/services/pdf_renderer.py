@@ -4,6 +4,7 @@ import re
 import shutil
 import subprocess
 import tempfile
+import unicodedata
 from pathlib import Path
 from typing import Any
 
@@ -42,11 +43,12 @@ class PDFRenderer:
     @staticmethod
     def sanitize_filename(candidate_name: str, role_title: str | None = None) -> str:
         """
-        Creates a clean, safe, deterministic filename.
+        Creates a clean, safe, ASCII-only deterministic filename.
         Example: 'Shiva_Shankar_Software_Engineer_Intern.pdf'
         """
         raw_base = f"{candidate_name}_{role_title}" if role_title else candidate_name
-        cleaned = re.sub(r'[^\w\s-]', '', raw_base)
+        ascii_base = unicodedata.normalize("NFKD", raw_base).encode("ascii", "ignore").decode("ascii")
+        cleaned = re.sub(r'[^\w\s-]', '', ascii_base)
         cleaned = re.sub(r'[\s-]+', '_', cleaned).strip('_')
         if not cleaned:
             cleaned = "Candidate_Resume"
@@ -153,7 +155,7 @@ class PDFRenderer:
                     "bullets": proj.get("bullets", []),
                 })
 
-        # 7. Education
+        # 7. Education (strictly evidence-grounded; never fabricate degrees or dates)
         education_items = []
         if master_resume and master_resume.sections:
             for sec in master_resume.sections:
@@ -165,13 +167,6 @@ class PDFRenderer:
                             "degree": "",
                             "dates": "",
                         })
-
-        if not education_items:
-            education_items.append({
-                "institution": "University",
-                "degree": "B.S. Computer Science",
-                "dates": "2018 - 2022",
-            })
 
         return ResumeRenderData(
             name=name,
@@ -331,14 +326,19 @@ class PDFRenderer:
                 "pdflatex executable not found on system path. Please install MiKTeX or TeX Live."
             )
 
-        # Locate template
-        project_root = Path(__file__).resolve().parents[2]
+        # Locate template at repository root: resume-engine/templates/<name>/resume.tex
+        project_root = Path(__file__).resolve().parents[3]
         template_path = project_root / "resume-engine" / "templates" / template_name / "resume.tex"
 
         if not template_path.exists():
-            # Fallback simple template content if file not found
+            # Fallback template with required packages so \href and UTF-8 render properly
             template_content = (
-                "\\documentclass{article}\n\\begin{document}\n"
+                "\\documentclass{article}\n"
+                "\\usepackage[utf8]{inputenc}\n"
+                "\\usepackage[T1]{fontenc}\n"
+                "\\usepackage[margin=0.75in]{geometry}\n"
+                "\\providecommand{\\href}[2]{#2}\n"
+                "\\begin{document}\n"
                 "\\section*{VAR_NAME}\nVAR_CONTACT_LINE\n"
                 "VAR_SECTION_SUMMARY\nVAR_SECTION_SKILLS\nVAR_SECTION_EXPERIENCE\n"
                 "VAR_SECTION_PROJECTS\nVAR_SECTION_EDUCATION\n"
@@ -367,7 +367,8 @@ class PDFRenderer:
                 f.write(mock_pdf_header.encode("utf-8") + b"\n" + (b"x" * 500))
 
             file_size = os.path.getsize(final_pdf_path)
-            checksum = hashlib.sha256(open(final_pdf_path, "rb").read()).hexdigest()
+            with open(final_pdf_path, "rb") as f:
+                checksum = hashlib.sha256(f.read()).hexdigest()
 
             return {
                 "status": "COMPLETED",
@@ -386,6 +387,7 @@ class PDFRenderer:
 
             cmd = [
                 pdflatex_path,
+                "-no-shell-escape",
                 "-interaction=nonstopmode",
                 f"-output-directory={temp_dir}",
                 "document.tex",
@@ -412,7 +414,8 @@ class PDFRenderer:
             shutil.copyfile(compiled_pdf_path, final_pdf_path)
 
         file_size = os.path.getsize(final_pdf_path)
-        checksum = hashlib.sha256(open(final_pdf_path, "rb").read()).hexdigest()
+        with open(final_pdf_path, "rb") as f:
+            checksum = hashlib.sha256(f.read()).hexdigest()
 
         return {
             "status": "COMPLETED",

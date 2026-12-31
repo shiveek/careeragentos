@@ -1,26 +1,22 @@
 \documentclass[10pt,letterpaper]{article}
-\usepackage[utf8]{utf8}
-\usepackage[margin=0.75in]{geometry}
-\usepackage{hyperref}
-\usepackage{enumitem}
-\usepackage{titlesec}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[margin=0.65in]{geometry}
 
-\hypersetup{
-    colorlinks=true,
-    linkcolor=black,
-    filecolor=black,
-    urlcolor=blue,
+% Graceful fallback when hyperref is not installed (prevents literal mailto: duplication)
+\providecommand{\href}[2]{#2}
+
+% Clean ATS-friendly section formatting using core LaTeX only (zero optional package hangs)
+\makeatletter
+\renewcommand{\section}{\@ifstar{\@atssection}{\@atssection}}
+\newcommand{\@atssection}[1]{%
+  \vspace{10pt}\noindent{\large\bfseries\MakeUppercase{#1}}\par
+  \vspace{2pt}\hrule\vspace{5pt}\noindent
 }
+\makeatother
 
-\urlstyle{same}
 \pagestyle{empty}
-
-% ATS-Friendly Section Formatting
-\titleformat{\section}
-  {\large\bfseries\uppercase}{}{0em}{}[\titlerule]
-\titlespacing*{\section}{0pt}{12pt}{6pt}
-
-\setlist[itemize]{leftmargin=1.5em, itemsep=2pt, parsep=0pt, topsep=2pt}
+\setlength{\parindent}{0pt}
 
 \begin{document}
 
@@ -30,7 +26,7 @@
     \small VAR_CONTACT_LINE
 \end{center}
 
-\vspace{-6pt}
+\vspace{-4pt}
 
 % SUMMARY
 VAR_SECTION_SUMMARY

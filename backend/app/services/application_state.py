@@ -7,6 +7,8 @@ class ApplicationStatus(str, Enum):
     MATCHED = "MATCHED"
     READY = "READY"
     PREPARED = "PREPARED"
+    READY_FOR_USER_APPROVAL = "READY_FOR_USER_APPROVAL"
+    USER_APPROVED = "USER_APPROVED"
     NEEDS_ACTION = "NEEDS_ACTION"
     SUBMITTED = "SUBMITTED"
     ASSESSMENT = "ASSESSMENT"
@@ -22,6 +24,8 @@ ACTIVE_STATUSES: Set[str] = {
     ApplicationStatus.MATCHED.value,
     ApplicationStatus.READY.value,
     ApplicationStatus.PREPARED.value,
+    ApplicationStatus.READY_FOR_USER_APPROVAL.value,
+    ApplicationStatus.USER_APPROVED.value,
     ApplicationStatus.NEEDS_ACTION.value,
     ApplicationStatus.SUBMITTED.value,
     ApplicationStatus.ASSESSMENT.value,
@@ -48,18 +52,36 @@ ALLOWED_TRANSITIONS: dict[str, Set[str]] = {
     },
     ApplicationStatus.READY.value: {
         ApplicationStatus.PREPARED.value,
+        ApplicationStatus.READY_FOR_USER_APPROVAL.value,
         ApplicationStatus.NEEDS_ACTION.value,
         ApplicationStatus.WITHDRAWN.value,
         ApplicationStatus.CLOSED.value,
     },
     ApplicationStatus.PREPARED.value: {
+        ApplicationStatus.READY_FOR_USER_APPROVAL.value,
+        ApplicationStatus.USER_APPROVED.value,
         ApplicationStatus.NEEDS_ACTION.value,
         ApplicationStatus.SUBMITTED.value,
         ApplicationStatus.WITHDRAWN.value,
         ApplicationStatus.CLOSED.value,
     },
+    ApplicationStatus.READY_FOR_USER_APPROVAL.value: {
+        ApplicationStatus.USER_APPROVED.value,
+        ApplicationStatus.PREPARED.value,
+        ApplicationStatus.WITHDRAWN.value,
+        ApplicationStatus.CLOSED.value,
+    },
+    ApplicationStatus.USER_APPROVED.value: {
+        ApplicationStatus.PREPARED.value,
+        ApplicationStatus.NEEDS_ACTION.value,
+        ApplicationStatus.SUBMITTED.value,
+        ApplicationStatus.READY_FOR_USER_APPROVAL.value,
+        ApplicationStatus.WITHDRAWN.value,
+        ApplicationStatus.CLOSED.value,
+    },
     ApplicationStatus.NEEDS_ACTION.value: {
         ApplicationStatus.PREPARED.value,
+        ApplicationStatus.USER_APPROVED.value,
         ApplicationStatus.SUBMITTED.value,
         ApplicationStatus.WITHDRAWN.value,
         ApplicationStatus.CLOSED.value,

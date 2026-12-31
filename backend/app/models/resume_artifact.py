@@ -58,6 +58,17 @@ class ResumeArtifact(Base):
         nullable=False,
     )
 
+    object_key: Mapped[str | None] = mapped_column(
+        String(512),
+        nullable=True,
+    )
+
+    content_type: Mapped[str] = mapped_column(
+        String(100),
+        default="application/pdf",
+        nullable=False,
+    )
+
     file_size: Mapped[int] = mapped_column(
         Integer,
         nullable=False,

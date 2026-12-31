@@ -132,6 +132,9 @@ class ApplicationResponse(BaseModel):
     source: str
     status: str
     priority: str
+    is_approved: bool = False
+    approved_at: Optional[datetime] = None
+    approved_by_user_id: Optional[UUID] = None
     snapshot: Optional[dict[str, Any]] = None
     applied_at: Optional[datetime] = None
     last_updated_at: datetime

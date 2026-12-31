@@ -12,6 +12,14 @@ from app.models.candidate import (
 )
 from app.models.job_description import JobDescription
 from app.models.job_match import JobMatch
+from app.models.job_discovery import (
+    JobApplicationPolicy,
+    JobDiscoveryRun,
+    JobListing,
+    JobSchedule,
+    JobSearchProfile,
+    JobSource,
+)
 from app.models.resume import (
     ResumeClaim,
     ResumeDocument,
@@ -40,4 +48,10 @@ __all__ = [
     "ApplicationAnswer",
     "ApplicationTask",
     "Runner",
+    "JobSource",
+    "JobListing",
+    "JobDiscoveryRun",
+    "JobSearchProfile",
+    "JobApplicationPolicy",
+    "JobSchedule",
 ]

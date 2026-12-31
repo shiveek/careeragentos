@@ -1,0 +1,14 @@
+.venv
+venv
+__pycache__
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache
+.coverage
+htmlcov
+.env
+storage/resume_artifacts/*
+!storage/resume_artifacts/.gitkeep
+.git
+.gitignore

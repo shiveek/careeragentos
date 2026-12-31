@@ -70,9 +70,12 @@ def skills_match(skill1: str, skill2: str) -> bool:
         if tuple(sorted([d1, d2])) == pair:
             return False
 
-    # Substring check only if one is not a distinct variant of the other
-    # E.g. 'REST API' and 'REST APIs' or 'Python programming' and 'Python'
-    if lower1 in lower2 or lower2 in lower1:
+    # Whole-token/word-boundary match (prevents 'C' matching 'Docker'/'CSS', 'R' matching 'React', 'Go' matching 'Django', 'SQL' matching 'NoSQL')
+    def _contains_token(needle: str, haystack: str) -> bool:
+        pattern = re.compile(rf'(?:^|[^a-z0-9+#]){re.escape(needle)}(?:$|[^a-z0-9+#])')
+        return bool(pattern.search(haystack))
+
+    if _contains_token(lower1, lower2) or _contains_token(lower2, lower1):
         # Check if the difference is a distinct tech keyword like 'native' in 'react native'
         if ("native" in lower1 or "native" in lower2) and ("react" in lower1 or "react" in lower2):
             return False
